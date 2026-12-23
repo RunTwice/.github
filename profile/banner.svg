@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-label="RunTwice — Once to reproduce. Twice to verify.">
+  <rect width="1200" height="260" rx="24" fill="#101530"/>
+  <g transform="translate(29 30) scale(.38)">
+    <path fill="#F6F8FF" d="M100 145Q100 129 114 137L269 230Q283 238 269 247L114 340Q100 348 100 332Z"/>
+    <path d="M212 338L263 373L412 145" fill="none" stroke="#55E8BE" stroke-width="54" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="232" y="126" font-size="77" font-weight="bold" letter-spacing="-3" fill="#F6F8FF">RunTwice</text>
+    <text x="234" y="177" font-size="29" fill="#D1DBF5">Once to reproduce. Twice to verify.</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M830 40V220M908 40V220M986 40V220M1064 40V220" stroke="#283356" stroke-width="2" stroke-dasharray="3 7"/>
+    <path d="M789 98H861V61H931V98H992V61H1053V98H1081" stroke="#98A8E8" stroke-width="6"/>
+    <path d="M789 186H861V149H931V186H1081" stroke="#55E8BE" stroke-width="6"/>
+    <path d="M1110 88L1130 108M1130 88L1110 108" stroke="#FF957F" stroke-width="7"/>
+    <path d="M1106 185L1117 196L1136 172" stroke="#55E8BE" stroke-width="7"/>
+  </g>
+</svg>
