@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="RunTwice">
+  <rect width="512" height="512" fill="#101530"/>
+  <path fill="#F6F8FF" d="M100 145Q100 129 114 137L269 230Q283 238 269 247L114 340Q100 348 100 332Z"/>
+  <path d="M212 338L263 373L412 145" fill="none" stroke="#55E8BE" stroke-width="54" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
