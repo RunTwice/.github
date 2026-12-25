@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a defect or false-green verdict with reproducible evidence
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: repo
+    attributes:
+      label: Repository
+      options:
+        - RunTwice/runtwice
+        - RunTwice/racepin
+        - RunTwice/subsim
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, architecture, kernel/compiler/Python/Rust version
+      placeholder: Ubuntu 22.04 x86_64, kernel 5.15, rustc 1.85 / g++ 11.4 / Python 3.12
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Exact command(s) and minimal input/source needed to reproduce
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: receipt
+    attributes:
+      label: Receipt / failure bundle / output
+      description: Attach JSON receipt, failure_bundle.json, or exact error output
+      render: json

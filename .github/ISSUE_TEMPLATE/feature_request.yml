@@ -1,0 +1,20 @@
+name: Feature request
+description: Propose a focused verification capability or gap-filling engine
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: blind_spot
+    attributes:
+      label: What silent failure mode does ordinary testing miss?
+    validations:
+      required: true
+  - type: textarea
+    id: oss_check
+    attributes:
+      label: Why don't existing open-source tools already cover this?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed minimal design & anti-false-green check

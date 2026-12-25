@@ -1,20 +1,56 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RunTwice/.github/main/assets/runtwice-logo-dark.svg">
+    <img alt="RunTwice" src="https://raw.githubusercontent.com/RunTwice/.github/main/assets/runtwice-logo-light.svg" width="280">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Once to reproduce. Twice to verify.</strong><br>
+  White-box LLM synthesis × deterministic verification judges for coding agents and systems engineers.
+</p>
+
 ![RunTwice — Once to reproduce. Twice to verify.](https://raw.githubusercontent.com/RunTwice/.github/main/profile/banner.svg)
 
-We’re building open-source tools that help developers and coding agents turn hard-to-reproduce bugs into small, repeatable experiments.
+We build open-source tools that help developers and coding agents turn hard-to-reproduce bugs—races, torn writes, split-brains, false-green unit tests—into small, repeatable experiments.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/RunTwice/.github/main/assets/architecture.svg" alt="RunTwice Architecture" width="820">
+</p>
+
+## Repositories
+
+| Repository | Stack | Role | Latest Release | CI | Agent Spec |
+| --- | --- | --- | --- | --- | --- |
+| [**`RunTwice/runtwice`**](https://github.com/RunTwice/runtwice) | Python 3.10+ (stdlib only) | Entry point: 12 on-demand verification playbooks, `doctor`, cross-language semantic fault sandbox, AB/BA latency comparator, `check`/`verify`, `blueprint` | [![Release](https://img.shields.io/github/v/release/RunTwice/runtwice)](https://github.com/RunTwice/runtwice/releases) | [![CI](https://github.com/RunTwice/runtwice/actions/workflows/ci.yml/badge.svg)](https://github.com/RunTwice/runtwice/actions/workflows/ci.yml) | [`llms.txt`](https://github.com/RunTwice/runtwice/blob/main/llms.txt) |
+| [**`RunTwice/racepin`**](https://github.com/RunTwice/racepin) | Rust (Linux x86_64) | Unprivileged, zero-recompile thread race window amplifier & two-point rendezvous barrier (`ptrace` + `DR0–DR3` hardware breakpoints) | [![Release](https://img.shields.io/github/v/release/RunTwice/racepin)](https://github.com/RunTwice/racepin/releases) | [![CI](https://github.com/RunTwice/racepin/actions/workflows/ci.yml/badge.svg)](https://github.com/RunTwice/racepin/actions/workflows/ci.yml) | [`llms.txt`](https://github.com/RunTwice/racepin/blob/main/llms.txt) |
+| [**`RunTwice/subsim`**](https://github.com/RunTwice/subsim) | C++17 Header-Only + Python CLI | Clean-room submodule Deterministic Simulation Testing (DST) kernel, 3-mode crash `SimDisk`, `SimNet` partitions, shrinker, `-MMD` anti-shadowing auditor | [![Release](https://img.shields.io/github/v/release/RunTwice/subsim)](https://github.com/RunTwice/subsim/releases) | [![CI](https://github.com/RunTwice/subsim/actions/workflows/ci.yml/badge.svg)](https://github.com/RunTwice/subsim/actions/workflows/ci.yml) | [`llms.txt`](https://github.com/RunTwice/subsim/blob/main/llms.txt) |
 
 ### A retry that should never happen
 
-You cancel a scheduled task. The dashboard says “Cancelled.” Looks good, right?
+You cancel a scheduled task. The dashboard says "Cancelled." Looks good, right? The scheduler may have queued a second attempt. If the task already sent an invoice, the customer could get a duplicate.
 
-The scheduler may have queued a second attempt. If the task already sent an invoice, the customer could get a duplicate.
-
-Instead of waiting a minute to see what happens, feed the cancellation event to the real scheduler and inspect the retry queue. Run the same experiment against the fix. Check that the cancellation was processed, no retry was queued, and a temporary failure still gets a retry when it should.
+Instead of waiting a minute to see what happens, control the timing, keep the real code in the loop, compare against an independent expectation, and run the smallest failing case against both `before` and `after`.
 
 ### How we work
 
-- **Control the timing.** Put events in the order that triggers the bug. Advance a test clock when waiting adds no evidence.
-- **Keep the real code in the loop.** Isolate the component and compare its behavior with an independent expectation.
-- **Verify the fix.** Replay the smallest failing case on both versions and confirm the outcome through the user-facing path.
+- **Open-source first.** Compose mature judges (`z3-solver`, `Quint`, `Hypothesis`, `go test -fuzz`, `testing/synctest`, `Frontrun`, `loom`, `hyperfine`, `buf`). Build standalone engines only where real verification gaps exist.
+- **Keep the real code in the loop.** Reject header shadowing, unused SUTs, and unhit breakpoints—a green run with zero exercised faults is rejected, not passed.
+- **Built for humans and coding agents.** Every repository ships a compact `SKILL.md` and a high-signal `llms.txt`.
+
+## Quick Start
+
+```sh
+# 1. Inspect local runtimes and browse the 10-paradigm verification map
+uv tool install git+https://github.com/RunTwice/runtwice
+runtwice doctor . && runtwice guidance
+
+# 2. Reproduce a C++/Rust thread race without recompiling (Linux x86_64)
+racepin barrier --point-a before_deduct --point-b concurrent_withdraw --release-order b-first --gap-ms 25 --json -- ./bank_race
+
+# 3. Catch a C++17 WAL torn-write bug and verify the fix across 500 seeds + ASan/UBSan
+python3 -m subsim run --work .subsim --driver examples/wal_kv/driver.cpp --sut examples/wal_kv/after --asan --require-faults -- --seeds 500
+```
 
 ### What's hard to reproduce in your project?
 
