@@ -22,7 +22,7 @@ We build open-source tools that help developers and coding agents turn hard-to-r
 
 | Repository | Stack | Role | Latest Release | CI | Agent Spec |
 | --- | --- | --- | --- | --- | --- |
-| [**`RunTwice/runtwice`**](https://github.com/RunTwice/runtwice) | Python 3.10+ (stdlib only) | Entry point: 14-topic verification matrix & playbooks (`guidance`, S/M/L from `baseline` & `e2e` to `dst`), cross-language semantic fault sandbox, AB/BA latency comparator, `check`/`verify`, `blueprint` | [![Release](https://img.shields.io/github/v/release/RunTwice/runtwice)](https://github.com/RunTwice/runtwice/releases) | [![CI](https://github.com/RunTwice/runtwice/actions/workflows/ci.yml/badge.svg)](https://github.com/RunTwice/runtwice/actions/workflows/ci.yml) | [`llms.txt`](https://github.com/RunTwice/runtwice/blob/main/llms.txt) |
+| [**`RunTwice/runtwice`**](https://github.com/RunTwice/runtwice) | Python 3.10+ (stdlib only) | Entry point: 16-topic verification matrix & playbooks (`guidance`, S/M/L from `baseline` & `e2e` to `dst`), cross-language semantic fault sandbox, AB/BA latency comparator, `check`/`verify`, `blueprint` | [![Release](https://img.shields.io/github/v/release/RunTwice/runtwice)](https://github.com/RunTwice/runtwice/releases) | [![CI](https://github.com/RunTwice/runtwice/actions/workflows/ci.yml/badge.svg)](https://github.com/RunTwice/runtwice/actions/workflows/ci.yml) | [`llms.txt`](https://github.com/RunTwice/runtwice/blob/main/llms.txt) |
 | [**`RunTwice/racepin`**](https://github.com/RunTwice/racepin) | Rust (Linux x86_64) | Unprivileged, zero-recompile thread race window amplifier & two-point rendezvous barrier (`ptrace` + `DR0–DR3` hardware breakpoints) | [![Release](https://img.shields.io/github/v/release/RunTwice/racepin)](https://github.com/RunTwice/racepin/releases) | [![CI](https://github.com/RunTwice/racepin/actions/workflows/ci.yml/badge.svg)](https://github.com/RunTwice/racepin/actions/workflows/ci.yml) | [`llms.txt`](https://github.com/RunTwice/racepin/blob/main/llms.txt) |
 | [**`RunTwice/subsim`**](https://github.com/RunTwice/subsim) | C++17 Header-Only + Python CLI | Clean-room submodule Deterministic Simulation Testing (DST) kernel, 3-mode crash `SimDisk`, `SimNet` partitions, shrinker, `-MMD` anti-shadowing auditor | [![Release](https://img.shields.io/github/v/release/RunTwice/subsim)](https://github.com/RunTwice/subsim/releases) | [![CI](https://github.com/RunTwice/subsim/actions/workflows/ci.yml/badge.svg)](https://github.com/RunTwice/subsim/actions/workflows/ci.yml) | [`llms.txt`](https://github.com/RunTwice/subsim/blob/main/llms.txt) |
 
@@ -41,7 +41,7 @@ Instead of waiting a minute to see what happens, control the timing, keep the re
 ## Quick Start
 
 ```sh
-# 1. Browse the 14-topic verification matrix (entry -> core -> systems) and spot missing paradigms
+# 1. Browse the 16-topic verification matrix (entry -> core -> systems) and spot missing paradigms
 uv tool install git+https://github.com/RunTwice/runtwice
 runtwice guidance && runtwice run patches faults.json --root . --test-cmd '<your-test-cmd>' --json
 
