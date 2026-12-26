@@ -37,6 +37,7 @@ Instead of waiting a minute to see what happens, control the timing, keep the re
 - **Open-source first.** Compose mature judges (`z3-solver`, `Quint`, `Hypothesis`, `go test -fuzz`, `testing/synctest`, `Frontrun`, `loom`, `hyperfine`, `buf`). Build standalone engines only where real verification gaps exist.
 - **Keep the real code in the loop.** Reject header shadowing, unused SUTs, and unhit breakpoints—a green run with zero exercised faults is rejected, not passed.
 - **Built for humans and coding agents.** Every repository ships a compact `SKILL.md` and a high-signal `llms.txt`.
+- **Predictable maintenance.** Independent SemVer per repo, strict anti-false-green CI gates, and documented limitations — see [`MAINTAINERS.md`](https://github.com/RunTwice/.github/blob/main/MAINTAINERS.md).
 
 ## Quick Start
 
@@ -49,7 +50,8 @@ runtwice guidance && runtwice run patches faults.json --root . --test-cmd '<your
 racepin barrier --point-a before_deduct --point-b concurrent_withdraw --release-order b-first --gap-ms 25 --json -- ./bank_race
 
 # 3. Catch a C++17 WAL torn-write bug and verify the fix across 500 seeds + ASan/UBSan
-python3 -m subsim run --work .subsim --driver examples/wal_kv/driver.cpp --sut examples/wal_kv/after --asan --require-faults -- --seeds 500
+uv tool install git+https://github.com/RunTwice/subsim
+subsim run --work .subsim --driver examples/wal_kv/driver.cpp --sut examples/wal_kv/after --asan --require-faults -- --seeds 500
 ```
 
 ### What's hard to reproduce in your project?

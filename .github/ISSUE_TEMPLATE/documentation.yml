@@ -1,0 +1,29 @@
+name: Documentation
+description: Report a broken command, inaccurate claim, or missing limitation
+labels: ["documentation"]
+body:
+  - type: dropdown
+    id: repo
+    attributes:
+      label: Repository
+      options:
+        - RunTwice/runtwice
+        - RunTwice/racepin
+        - RunTwice/subsim
+        - RunTwice/.github
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Page or section
+      placeholder: README.md#quick-start or llms.txt
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong or unclear?
+      description: Paste the command/text that failed and what should replace it
+    validations:
+      required: true
