@@ -7,7 +7,7 @@
 
 # AI speeds up coding. Can verification keep up?
 
-A coding agent can write a fix and its tests in one turn. Reviewing the change still takes work. **Would the new test have failed before the fix?** Did it reach the code that matters? Did it check the right result?
+A coding agent can write a fix and its tests in one turn. Both can share the same mistaken assumption. When CI goes green, a reviewer still needs to know **whether the new test would have failed before the fix**.
 
 RunTwice builds open-source tools that help developers and coding agents answer those questions. Start with what could go wrong, choose a test that exercises it, and compare the outcome with the behavior you expect.
 
@@ -15,10 +15,10 @@ RunTwice builds open-source tools that help developers and coding agents answer 
 
 | What you want to verify | Start here | See it in action |
 | --- | --- | --- |
-| Would my tests catch a specific regression? | [**runtwice**](https://github.com/RunTwice/runtwice) · test selection and targeted mutation testing | [A discount bug that slips past two passing tests](https://github.com/RunTwice/runtwice/blob/main/examples/01-catch-a-real-bug/README.md) |
+| Would my tests catch a specific regression? | [**runtwice**](https://github.com/RunTwice/runtwice) · test selection and targeted mutation testing | [A discount bug that slips past two passing checks](https://github.com/RunTwice/runtwice/blob/main/examples/01-catch-a-real-bug/README.md) |
 | Did my simulation actually check the results and trigger the faults I required? | [**runtwice audit**](https://github.com/RunTwice/runtwice/blob/main/docs/audit.md) · simulation reports | [200 passing runs, zero independent checks](https://github.com/RunTwice/runtwice/blob/main/examples/02-reject-a-false-green/README.md) |
 | Can two threads break a rule even when each access holds a lock? | [**racepin**](https://github.com/RunTwice/racepin) · reproduce a suspected race condition in a Linux x86_64 binary without recompiling | [Two withdrawals of 80 leave a balance of −60](https://github.com/RunTwice/racepin/blob/main/examples/01-cpp-check-then-act/README.md) |
-| Does my recovery fix survive the same crash? | [**subsim**](https://github.com/RunTwice/subsim) · deterministic simulation testing for C++17 modules | [Replay a torn write against both versions of a write-ahead log](https://github.com/RunTwice/subsim/blob/main/examples/wal_kv/README.md) |
+| Does my recovery fix survive the same crash? | [**subsim**](https://github.com/RunTwice/subsim) · deterministic simulation testing for C++17 modules | [Replay a torn write against both versions of a write-ahead log](https://github.com/RunTwice/subsim#runnable-showcase-examples) |
 
 ## Try a test that misses a bug
 
