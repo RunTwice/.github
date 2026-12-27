@@ -22,7 +22,9 @@
 
 ## Issue Triage
 
-Use one of three forms:
+Use the form that describes the contribution.
+
+- **Verification case** — minimal public example, expected behavior, test gap, reproduction steps and reuse terms.
 
 - **Bug report**: version, environment, minimal reproduction, expected vs. actual output/receipt.
 - **Feature request**: real problem and why existing tools fall short.

@@ -1,0 +1,56 @@
+name: Verification case
+description: Share a small public example of a bug that passing tests missed
+title: "[Case] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Show what slipped through and how someone else can check it. A small example is enough. You can contribute a case without a fix or a pull request.
+
+        This form is public. Remove private code, personal data, credentials, local paths and customer logs. For security issues, follow the [private reporting instructions](https://github.com/RunTwice/.github/blob/main/SECURITY.md).
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Where did the failure come from?
+      options:
+        - A bug observed in a project
+        - A deliberate change that introduces a bug
+        - A simplified example or hypothesis
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal public input and expected behavior
+      description: Include a short snippet or a public link with a revision. What rule should hold? What happened instead?
+      placeholder: An order of 100 should cost 90 after the discount. The changed function charges 100.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: What passed, and what would catch the problem?
+      description: Compare the existing check with a stronger one. Mark any proposed check you have not run.
+      placeholder: Tests at 50 and 200 passed. A new assertion at exactly 100 failed on the changed function and passed on the original.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How can someone repeat the comparison?
+      description: Give the commands or steps, tool versions, relevant platform details and observed output. Mention any missing runs, timing constraints or limits.
+      placeholder: |
+        Environment and revision
+        Commands or steps
+        Observed results
+        What remains unverified
+    validations:
+      required: true
+  - type: input
+    id: reuse
+    attributes:
+      label: Source and reuse terms
+      description: For shared code or data, identify the source and license or permission. If reuse rights are unclear, share only a public link or describe the behavior in your own words.
+      placeholder: Original example, MIT license / public link only / description only
+    validations:
+      required: true
