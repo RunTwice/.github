@@ -1,67 +1,51 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RunTwice/.github/main/assets/runtwice-logo-dark.svg">
-    <img alt="RunTwice" src="https://raw.githubusercontent.com/RunTwice/.github/main/assets/runtwice-logo-light.svg" width="280">
+    <img alt="RunTwice" src="https://raw.githubusercontent.com/RunTwice/.github/main/assets/runtwice-logo-light.svg" width="220">
   </picture>
 </p>
 
-<p align="center">
-  <strong>Once to reproduce. Twice to verify.</strong><br>
-  White-box LLM synthesis × deterministic verification judges for coding agents and systems engineers.
-</p>
+# AI speeds up coding. Can verification keep up?
 
-![RunTwice — Once to reproduce. Twice to verify.](https://raw.githubusercontent.com/RunTwice/.github/main/profile/banner.svg)
+A coding agent can write a fix and its tests in one turn. Both can share the same mistaken assumption. When CI goes green, a reviewer still needs to know **whether the new test would have failed before the fix**.
 
-We build open-source tools that help developers and coding agents turn hard-to-reproduce bugs—races, torn writes, split-brains, false-green unit tests—into small, repeatable experiments.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/RunTwice/.github/main/assets/architecture.svg" alt="RunTwice Architecture" width="820">
-</p>
+RunTwice builds open-source tools that help developers and coding agents answer those questions. Start with what could go wrong, choose a test that exercises it, and compare the outcome with the behavior you expect.
 
 ## Which tool do I need?
 
-| What do you want to do? | Use |
-| --- | --- |
-| Choose the right tests and prove they actually catch bugs | [**`runtwice`**](https://github.com/RunTwice/runtwice) (`map` · `patches` · `audit`) |
-| Reproduce a Linux C++/Rust thread race without recompiling | [**`racepin`**](https://github.com/RunTwice/racepin) (`symbols` · `delay` · `barrier` · `hold` · `attach`) |
-| Simulate time, network, and torn-write disk failures in C++17 | [**`subsim`**](https://github.com/RunTwice/subsim) (`run` · `replay` · `audit`) |
+| What you want to verify | Start here | See it in action |
+| --- | --- | --- |
+| Would my tests catch a specific regression? | [**runtwice**](https://github.com/RunTwice/runtwice) · test selection and targeted mutation testing | [A discount bug that slips past two passing checks](https://github.com/RunTwice/runtwice/blob/main/examples/01-catch-a-real-bug/README.md) |
+| Did my simulation actually check the results and trigger the faults I required? | [**runtwice audit**](https://github.com/RunTwice/runtwice/blob/main/docs/audit.md) · simulation reports | [200 passing runs, zero independent checks](https://github.com/RunTwice/runtwice/blob/main/examples/02-reject-a-false-green/README.md) |
+| Can two threads break a rule even when each access holds a lock? | [**racepin**](https://github.com/RunTwice/racepin) · reproduce a suspected race condition in a Linux x86_64 binary without recompiling | [Two withdrawals of 80 leave a balance of −60](https://github.com/RunTwice/racepin/blob/main/examples/01-cpp-check-then-act/README.md) |
+| Does my recovery fix survive the same crash? | [**subsim**](https://github.com/RunTwice/subsim) · deterministic simulation testing for C++17 modules | [Replay a torn write against both versions of a write-ahead log](https://github.com/RunTwice/subsim#runnable-showcase-examples) |
 
-## Repositories
+## Try a test that misses a bug
 
-| Repository | Stack | Role | Latest Release | CI | Agent Spec |
-| --- | --- | --- | --- | --- | --- |
-| [**`RunTwice/runtwice`**](https://github.com/RunTwice/runtwice) | Python 3.10+ (stdlib only) | 3 flat commands: `map` (16-topic verification matrix & playbooks), `patches` (cross-language semantic fault sandbox), `audit` (anti-false-green DST receipt & replay gate) | [![Release](https://img.shields.io/github/v/release/RunTwice/runtwice)](https://github.com/RunTwice/runtwice/releases) | [![CI](https://github.com/RunTwice/runtwice/actions/workflows/ci.yml/badge.svg)](https://github.com/RunTwice/runtwice/actions/workflows/ci.yml) | [`llms.txt`](https://github.com/RunTwice/runtwice/blob/main/llms.txt) |
-| [**`RunTwice/racepin`**](https://github.com/RunTwice/racepin) | Rust (Linux x86_64) | Unprivileged, zero-recompile thread race window amplifier & two-point rendezvous barrier (`ptrace` + `DR0–DR3` hardware breakpoints) | [![Release](https://img.shields.io/github/v/release/RunTwice/racepin)](https://github.com/RunTwice/racepin/releases) | [![CI](https://github.com/RunTwice/racepin/actions/workflows/ci.yml/badge.svg)](https://github.com/RunTwice/racepin/actions/workflows/ci.yml) | [`llms.txt`](https://github.com/RunTwice/racepin/blob/main/llms.txt) |
-| [**`RunTwice/subsim`**](https://github.com/RunTwice/subsim) | C++17 Header-Only + Python CLI | Clean-room submodule Deterministic Simulation Testing (DST) kernel, 3-mode crash `SimDisk`, `SimNet` partitions, shrinker, `-MMD` anti-shadowing auditor | [![Release](https://img.shields.io/github/v/release/RunTwice/subsim)](https://github.com/RunTwice/subsim/releases) | [![CI](https://github.com/RunTwice/subsim/actions/workflows/ci.yml/badge.svg)](https://github.com/RunTwice/subsim/actions/workflows/ci.yml) | [`llms.txt`](https://github.com/RunTwice/subsim/blob/main/llms.txt) |
+Orders of 100 or more get 10% off. Tests for 50 and 200 still pass if someone changes `>= 100` to `> 100`. At exactly 100, the customer now pays 100 instead of 90.
 
-### A retry that should never happen
-
-You cancel a scheduled task. The dashboard says "Cancelled." Looks good, right? The scheduler may have queued a second attempt. If the task already sent an invoice, the customer could get a duplicate.
-
-Instead of waiting a minute to see what happens, control the timing, keep the real code in the loop, compare against an independent expectation, and run the smallest failing case against both `before` and `after`.
-
-### How we work
-
-- **Open-source first.** Compose mature judges (`z3-solver`, `Quint`, `Hypothesis`, `go test -fuzz`, `testing/synctest`, `Frontrun`, `loom`, `hyperfine`, `buf`). Build standalone engines only where real verification gaps exist.
-- **Keep the real code in the loop.** Reject header shadowing, unused SUTs, and unhit breakpoints—a green run with zero exercised faults is rejected, not passed.
-- **Built for humans and coding agents.** Every repository ships a compact `SKILL.md` and a high-signal `llms.txt`.
-- **Predictable maintenance.** Independent SemVer per repo, strict anti-false-green CI gates, and documented limitations — see [`MAINTAINERS.md`](https://github.com/RunTwice/.github/blob/main/MAINTAINERS.md).
-
-## Quick Start
+With Git, Bash and Python 3.10+ (`python3`) on Linux or macOS, run the bundled example.
 
 ```sh
-# 1. Browse the 16-topic verification matrix (entry -> core -> systems) and spot missing paradigms
-uv tool install git+https://github.com/RunTwice/runtwice
-runtwice map && runtwice patches faults.json --root . --test-cmd '<your-test-cmd>' --json && runtwice audit receipt.json --require-faults --json
-
-# 2. Reproduce a C++/Rust thread race without recompiling (Linux x86_64)
-racepin barrier --point-a before_deduct --point-b concurrent_withdraw --release-order b-first --gap-ms 25 --json -- ./bank_race
-
-# 3. Catch a C++17 WAL torn-write bug and verify the fix across 500 seeds + ASan/UBSan
-uv tool install git+https://github.com/RunTwice/subsim
-subsim run --work .subsim --driver examples/wal_kv/driver.cpp --sut examples/wal_kv/after --asan --require-faults -- --seeds 500
+git clone --depth 1 --branch v0.2.1 https://github.com/RunTwice/runtwice.git
+cd runtwice
+bash examples/01-catch-a-real-bug/run.sh
 ```
 
-### What's hard to reproduce in your project?
+The first suite lets the bug through (`"survived": 1`). The second checks the threshold and catches it (`"killed": 1`). Both suites pass against the original code.
 
-[Share a public example](https://github.com/RunTwice/.github/issues/new). Tell us what you expected, what happened, and where you spent the most time waiting.
+## What to ask a coding agent before merging
+
+> Pick the most important behavior this change could break. Show me a test that fails for that reason on the broken version and passes with the fix. Tell me which cases you left untested.
+
+Use your project's own tests first. The [verification playbooks](https://github.com/RunTwice/runtwice#verification-map) help you choose a technique when those tests leave a gap. Each RunTwice tool works independently.
+
+| Project | Releases and checks | For coding agents |
+| --- | --- | --- |
+| runtwice | [Releases](https://github.com/RunTwice/runtwice/releases) · [CI](https://github.com/RunTwice/runtwice/actions/workflows/ci.yml) | [llms.txt](https://github.com/RunTwice/runtwice/blob/main/llms.txt) · [SKILL.md](https://github.com/RunTwice/runtwice/blob/main/skills/runtwice/SKILL.md) |
+| racepin | [Releases](https://github.com/RunTwice/racepin/releases) · [CI](https://github.com/RunTwice/racepin/actions/workflows/ci.yml) | [llms.txt](https://github.com/RunTwice/racepin/blob/main/llms.txt) · [SKILL.md](https://github.com/RunTwice/racepin/blob/main/skills/racepin/SKILL.md) |
+| subsim | [Releases](https://github.com/RunTwice/subsim/releases) · [CI](https://github.com/RunTwice/subsim/actions/workflows/ci.yml) | [llms.txt](https://github.com/RunTwice/subsim/blob/main/llms.txt) · [SKILL.md](https://github.com/RunTwice/subsim/blob/main/skills/subsim/SKILL.md) |
+
+**Once to reproduce. Twice to verify.**
+
+[Share a case that's hard to verify](https://github.com/RunTwice/.github/issues/new) · [Contribute](https://github.com/RunTwice/.github/blob/main/CONTRIBUTING.md) · [Maintenance policy](https://github.com/RunTwice/.github/blob/main/MAINTAINERS.md)
