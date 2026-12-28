@@ -1,18 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-label="RunTwice — Once to reproduce. Twice to verify.">
-  <rect width="1200" height="260" rx="24" fill="#101530"/>
-  <g transform="translate(29 30) scale(.38)">
-    <path fill="#F6F8FF" d="M100 145Q100 129 114 137L269 230Q283 238 269 247L114 340Q100 348 100 332Z"/>
-    <path d="M212 338L263 373L412 145" fill="none" stroke="#55E8BE" stroke-width="54" stroke-linejoin="round" stroke-linecap="round"/>
+  <title>RunTwice — Once to reproduce. Twice to verify.</title>
+  <rect width="1200" height="260" rx="20" fill="#0f172a"/>
+  <rect x="1.5" y="1.5" width="1197" height="257" rx="19" fill="none" stroke="#263449" stroke-width="3"/>
+
+  <!-- Parent dual-step verification emblem -->
+  <g transform="translate(54 58)">
+    <rect width="144" height="144" rx="34" fill="#162235" stroke="#263449" stroke-width="2.5"/>
+    <path d="M32 54h52" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
+    <path d="M94 54l22-14v28z" fill="#38bdf8"/>
+    <path d="M32 94h34" fill="none" stroke="#34d399" stroke-width="14" stroke-linecap="round"/>
+    <path d="M78 94l11 13 27-30" fill="none" stroke="#34d399" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <g font-family="Arial, Helvetica, sans-serif">
-    <text x="232" y="126" font-size="77" font-weight="bold" letter-spacing="-3" fill="#F6F8FF">RunTwice</text>
-    <text x="234" y="177" font-size="29" fill="#D1DBF5">Once to reproduce. Twice to verify.</text>
+
+  <!-- Org wordmark & slogan -->
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="230" y="122" font-size="68" font-weight="700" letter-spacing="-2.4" fill="#f4f8ff">RunTwice</text>
+    <text x="232" y="168" font-size="25" font-weight="500" fill="#bdcfe4">Once to reproduce. Twice to verify.</text>
+    <text x="232" y="200" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="14" fill="#38bdf8" letter-spacing="0.6">VERIFICATION INSTRUMENT · v1.0</text>
   </g>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M830 40V220M908 40V220M986 40V220M1064 40V220" stroke="#283356" stroke-width="2" stroke-dasharray="3 7"/>
-    <path d="M789 98H861V61H931V98H992V61H1053V98H1081" stroke="#98A8E8" stroke-width="6"/>
-    <path d="M789 186H861V149H931V186H1081" stroke="#55E8BE" stroke-width="6"/>
-    <path d="M1110 88L1130 108M1130 88L1110 108" stroke="#FF957F" stroke-width="7"/>
-    <path d="M1106 185L1117 196L1136 172" stroke="#55E8BE" stroke-width="7"/>
+
+  <!-- Paired evidence console motif on right -->
+  <g transform="translate(790 42)">
+    <rect width="356" height="176" rx="14" fill="#080e1a" stroke="#263449" stroke-width="2"/>
+    <line x1="22" y1="62" x2="334" y2="62" stroke="#263449" stroke-width="1.5"/>
+    <line x1="22" y1="118" x2="334" y2="118" stroke="#263449" stroke-width="1.5"/>
+    <g font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="15">
+      <text x="24" y="40" fill="#bdcfe4">EVIDENCE CHECK</text>
+      <text x="332" y="40" text-anchor="end" fill="#38bdf8">REPLAYED</text>
+      <text x="24" y="96" fill="#f4f8ff">run 1 · baseline</text>
+      <text x="332" y="96" text-anchor="end" fill="#fb923c">MISSED</text>
+      <text x="24" y="152" fill="#f4f8ff">run 2 · verified</text>
+      <text x="332" y="152" text-anchor="end" fill="#34d399">CAUGHT</text>
+    </g>
   </g>
 </svg>
