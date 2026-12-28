@@ -33,7 +33,7 @@ runtwice patches --demo
 
 Both suites pass against the original code. Only the second catches the injected bug. The demo uses temporary files and needs no project setup.
 
-[Quickstart](https://runtwice.github.io/runtwice/) · [PR review example](https://github.com/RunTwice/runtwice/blob/main/docs/agent-review.md) · [Verification benchmark](https://github.com/RunTwice/runtwice/blob/main/benchmarks/README.md)
+[runtwice site](https://runtwice.github.io/runtwice/) · [racepin site](https://runtwice.github.io/racepin/) · [subsim site](https://runtwice.github.io/subsim/) · [PR review example](https://github.com/RunTwice/runtwice/blob/main/docs/agent-review.md) · [Verification benchmark](https://github.com/RunTwice/runtwice/blob/main/benchmarks/README.md)
 
 ## What to ask a coding agent before merging
 
@@ -49,4 +49,4 @@ Use your project's own tests first. The [verification playbooks](https://github.
 
 **Once to reproduce. Twice to verify.**
 
-[Share a bug that passing tests missed](https://github.com/RunTwice/.github/issues/new?template=verification_case.yml) · [Contribute](https://github.com/RunTwice/.github/blob/main/CONTRIBUTING.md) · [Maintenance policy](https://github.com/RunTwice/.github/blob/main/MAINTAINERS.md)
+[Share a bug that passing tests missed](https://github.com/RunTwice/.github/issues/new?template=verification_case.yml) · [Brand & design system](https://github.com/RunTwice/.github/blob/main/BRAND.md) · [Contribute](https://github.com/RunTwice/.github/blob/main/CONTRIBUTING.md) · [Maintenance policy](https://github.com/RunTwice/.github/blob/main/MAINTAINERS.md)
