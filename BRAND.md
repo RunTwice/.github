@@ -64,7 +64,7 @@ Never use `--rt-product` for links, buttons, focus rings, or verdict badges.
 
 ## 4. Iconography & Wordmarks
 
-- **Organization emblem (`RunTwice/.github`)**: Parent-level **dual-step verification mark** inside a rounded `#0f172a` badge (upper `#38bdf8` step = reproduce once, lower `#34d399` check-step = verify twice). Kept distinct from individual product icons so the organization stands above any single tool.
+- **Organization emblem (`RunTwice/.github`)**: **Solid Twin Blades** — two architectural flat-cut forward chevrons inside a rounded `#0f172a` badge (left `#38bdf8` blade = reproduce once, right `#34d399` blade = verify twice). Clean 2-primitive geometry that stays razor-sharp down to `16px`.
 - **Tool icons**: `48×48` rounded square (`rx="12"`, fill `#0f172a`) with bold geometric strokes. Each repo also ships a simplified `64×64` `docs/favicon.svg` legible at `16px`.
 - **Wordmarks**: Product names preserve exact casing (`RunTwice`, `racepin`, `subsim`); use sans-serif for organization/brand display (`RunTwice`) and reserve monospace strictly for commands, flags, file paths, and evidence output.
 

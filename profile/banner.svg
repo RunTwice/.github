@@ -3,13 +3,13 @@
   <rect width="1200" height="260" rx="20" fill="#0f172a"/>
   <rect x="1.5" y="1.5" width="1197" height="257" rx="19" fill="none" stroke="#263449" stroke-width="3"/>
 
-  <!-- Parent dual-step verification emblem -->
+  <!-- Solid Twin Blades organization mark -->
   <g transform="translate(54 58)">
     <rect width="144" height="144" rx="34" fill="#162235" stroke="#263449" stroke-width="2.5"/>
-    <path d="M32 54h52" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-    <path d="M94 54l22-14v28z" fill="#38bdf8"/>
-    <path d="M32 94h34" fill="none" stroke="#34d399" stroke-width="14" stroke-linecap="round"/>
-    <path d="M78 94l11 13 27-30" fill="none" stroke="#34d399" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="scale(0.28125)">
+      <polygon points="108,128 176,128 276,256 176,384 108,384 208,256" fill="#38bdf8"/>
+      <polygon points="236,128 304,128 404,256 304,384 236,384 336,256" fill="#34d399"/>
+    </g>
   </g>
 
   <!-- Org wordmark & slogan -->

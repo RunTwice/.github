@@ -1,11 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="RunTwice">
   <title>RunTwice</title>
   <rect width="512" height="512" rx="112" fill="#0f172a"/>
-  <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#263449" stroke-width="6"/>
-  <!-- Upper bar: Run once (reproduce) -->
-  <path d="M126 196h168" fill="none" stroke="#38bdf8" stroke-width="44" stroke-linecap="round"/>
-  <path d="M318 196l68-42v84z" fill="#38bdf8"/>
-  <!-- Lower bar + check: Run twice (verify) -->
-  <path d="M126 322h118" fill="none" stroke="#34d399" stroke-width="44" stroke-linecap="round"/>
-  <path d="M276 322l34 38 78-84" fill="none" stroke="#34d399" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="108,128 176,128 276,256 176,384 108,384 208,256" fill="#38bdf8"/>
+  <polygon points="236,128 304,128 404,256 304,384 236,384 336,256" fill="#34d399"/>
 </svg>
