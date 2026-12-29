@@ -13,16 +13,22 @@ A database change splits a stock update and its receipt into two commits. Normal
 
 ## Try RunTwice on a change
 
-From the project root with Git, [uv](https://docs.astral.sh/uv/) and Python 3.10+, install the development version and its project skill.
+From the project root with Git, [uv](https://docs.astral.sh/uv/) and Python 3.10+, install [RunTwice v0.4.0](https://github.com/RunTwice/runtwice/releases/tag/v0.4.0) and its project skill. Review local skill edits before reinstalling.
 
 ```sh
-uv tool install git+https://github.com/RunTwice/runtwice.git@main
+uv tool install git+https://github.com/RunTwice/runtwice.git@v0.4.0
 runtwice map --install-skill
 ```
 
 > Use RunTwice to review my change. Which existing check is most likely to catch a costly mistake early? Run it, explain the result and tell me what still needs CI.
 
 The agent uses your project's own test runner. If a quick test answers the question, run it directly. For slower tests, [compare their cost with the risk each one covers](https://runtwice.github.io/runtwice/test-prioritization/). Keep required CI checks in place.
+
+## What we measured
+
+In a small SQLite experiment, Gemini put the first failing check at the front. We saved **0.43 seconds** of test execution and spent **25 seconds** asking for the order. [See when planning pays off](https://runtwice.github.io/runtwice/agent-test-order/) · [中文实测](https://runtwice.github.io/runtwice/zh-CN/agent-test-order/)
+
+[Catch bugs that green tests miss](https://runtwice.github.io/runtwice/stronger-tests/) · [Check a fix on two revisions](https://runtwice.github.io/runtwice/verify-a-fix/) · [Replay a missing SQLite row](https://runtwice.github.io/runtwice/sqlite-pagination/)
 
 ## Choose a tool
 

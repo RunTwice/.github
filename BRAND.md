@@ -76,9 +76,9 @@ Never use `--rt-product` for links, buttons, focus rings, or verdict badges.
 
 ## 6. Social Preview Cards (`docs/og-image.png`)
 
-- Dedicated **`1200×630` PNG** (not SVG, not a full-page screenshot), rendered at 2× (`2400×1260`) via `scripts/render_og_cards.py` and LANCZOS-downsampled.
-- Left column (Editorial Paper): product icon, single product title, short value proposition, `Once to reproduce. Twice to verify.` footer.
-- Right column (Dark `#0f172a` Console): 3 oversized, scannable evidence lines legible when shrunk to `300px` wide.
+- Use a dedicated **1200 × 630 PNG**. Pair the page's headline with legible evidence from its example.
+- The main RunTwice site captures each localized headline and result table using [scripts/render_previews.py](https://github.com/RunTwice/runtwice/blob/v0.4.0/scripts/render_previews.py). Refresh previews when headlines, examples or versions change.
+- The other project cards use `scripts/render_og_cards.py`. Keep the product name and example result readable at thumbnail size.
 
 ## 7. 9-Language i18n, SEO & Drift Guardrails
 
