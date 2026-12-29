@@ -2,7 +2,7 @@
 """Render RunTwice Design Language v1.0.0 1200x630 PNG social preview cards.
 
 Generates crisp 2x-supersampled PNGs using Pillow and system DejaVu fonts:
-  - runtwice-og.png
+  - runtwice-og.png (generic fallback, see BRAND.md for localized page cards)
   - racepin-og.png
   - subsim-og.png
 """
@@ -146,13 +146,13 @@ CARDS = [
         "id": "runtwice",
         "out": "runtwice-og.png",
         "eyebrow": "RUNTWICE",
-        "version": "Verification CLI · v0.3.0",
+        "version": "Testing toolkit for coding agents",
         "product_light": "#006b5b",
         "title": "RunTwice",
         "subtitle_lines": [
-            "Prove that your tests catch",
-            "the bugs that matter.",
-            "Targeted mutations in isolated copies.",
+            "Catch regressions earlier",
+            "with the tests you already have.",
+            "Try a focused mutation test.",
         ],
         "url": "runtwice.github.io/runtwice",
         "console_file": "pricing.py",
