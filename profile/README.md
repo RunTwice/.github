@@ -19,10 +19,10 @@ A database change splits a stock update and its receipt into two commits. Normal
 
 ## Try RunTwice on a change
 
-From the project root with Git, [uv](https://docs.astral.sh/uv/) and Python 3.10+, install [RunTwice v0.4.0](https://github.com/RunTwice/runtwice/releases/tag/v0.4.0) and its project skill. Review local skill edits before reinstalling.
+From the project root with Git, [uv](https://docs.astral.sh/uv/) and Python 3.10+, install [RunTwice v0.5.0](https://github.com/RunTwice/runtwice/releases/tag/v0.5.0) and its project skill. Review local skill edits before reinstalling.
 
 ```sh
-uv tool install git+https://github.com/RunTwice/runtwice.git@v0.4.0
+uv tool install git+https://github.com/RunTwice/runtwice.git@v0.5.0
 runtwice map --install-skill
 ```
 
