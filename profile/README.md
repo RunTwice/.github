@@ -34,6 +34,9 @@ The agent uses your project'''s own test runner. If a quick test answers the que
 
 In a small SQLite experiment, Gemini put the first failing check at the front. We saved **0.43 seconds** of test execution and spent **25 seconds** asking for the order. [See when planning pays off](https://runtwice.github.io/runtwice/agent-test-order/) · [中文实测](https://runtwice.github.io/runtwice/zh-CN/agent-test-order/)
 
+[**LayerFS field test**: 5 FUSE journeys, 3/10 mutants survived](https://runtwice.github.io/runtwice/layerfs-field-test/) · [中文](https://runtwice.github.io/runtwice/zh-CN/layerfs-field-test/)<br>
+[**One-hop SKILL.md pilot**: 0/6 → 9/9 card loads, tied 7/9 recall](https://runtwice.github.io/runtwice/one-hop-skill/) · [中文](https://runtwice.github.io/runtwice/zh-CN/one-hop-skill/)
+
 [Catch bugs that green tests miss](https://runtwice.github.io/runtwice/stronger-tests/) · [Check a fix on two revisions](https://runtwice.github.io/runtwice/verify-a-fix/) · [Replay a missing SQLite row](https://runtwice.github.io/runtwice/sqlite-pagination/)
 
 ## Choose a tool
